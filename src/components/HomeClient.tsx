@@ -20,13 +20,27 @@ import {
   Truck,
   HeartHandshake,
   ShoppingBag,
+  Flame,
+  Play,
+  CreditCard,
+  Gift,
+  Headphones,
+  Leaf,
+  CheckCircle2,
+  X,
 } from "lucide-react";
 import {
   PRODUCTS,
   DISCOVERY_SETS,
+  INCENSE_PRODUCTS,
+  ATTAR_GRID_ITEMS,
+  PERFUME_GRID_ITEMS,
+  VIDEO_STORIES,
   REVIEWS,
   CREDENTIALS,
+  MARQUEE_HIGHLIGHTS,
   type FormatVariantId,
+  type VideoStory,
 } from "@/data/catalog";
 import { useCart } from "@/context/CartContext";
 
@@ -36,6 +50,7 @@ export function HomeClient() {
   const { addItem } = useCart();
   const [previewFormat, setPreviewFormat] = useState<FormatVariantId>("perfume");
   const [setFilter, setSetFilter] = useState<"All" | "For Him" | "For Her">("All");
+  const [activeStory, setActiveStory] = useState<VideoStory | null>(null);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -55,7 +70,7 @@ export function HomeClient() {
       {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative min-h-[88vh] flex items-center bg-gradient-to-b from-[#F4EFE6]/70 via-[#FAFAF9] to-[#FAFAF9] pt-8 pb-16 lg:py-12"
+        className="relative min-h-[86vh] flex items-center bg-gradient-to-b from-[#F4EFE6]/80 via-[#FAFAF9] to-[#FAFAF9] pt-8 pb-14 lg:py-12"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Hero Copy */}
@@ -71,7 +86,7 @@ export function HomeClient() {
             >
               <Sparkles className="w-3.5 h-3.5 text-[#A16207]" />
               <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#57534E]">
-                40+ Years of Artisanal Perfumery
+                Make This Season Smell Unforgettable
               </span>
             </motion.div>
 
@@ -92,15 +107,31 @@ export function HomeClient() {
               transition={{ duration: 0.7, delay: 0.16, ease: EASE_LUXURY }}
               className="text-base sm:text-lg text-[#57534E] max-w-xl leading-relaxed"
             >
-              Experience MiR® Perfumery’s signature creations in two timeless
+              Experience MiR® Perfumery’s 40-year heritage in two timeless
               expressions: <strong className="text-[#141210] font-medium">100% Alcohol-Free Attars</strong> (3ml, 5ml, 10ml) and{" "}
               <strong className="text-[#141210] font-medium">35% Oil Extraits de Parfum</strong> (30ml, 50ml, 100ml).
             </motion.p>
 
+            {/* Festive Coupon Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#F4EFE6] border border-[#E7E2DA] text-xs"
+            >
+              <span className="font-semibold text-[#7B111A] uppercase tracking-wider">
+                20% Off Attars: <code className="font-mono bg-white px-1.5 py-0.5 rounded text-[#141210]">MIR20OFF</code>
+              </span>
+              <span className="text-[#D6D3D1]">|</span>
+              <span className="font-semibold text-[#141210] uppercase tracking-wider">
+                10% Off Sitewide: <code className="font-mono bg-white px-1.5 py-0.5 rounded text-[#A16207]">NEW10OFF</code>
+              </span>
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.24, ease: EASE_LUXURY }}
+              transition={{ duration: 0.7, delay: 0.26, ease: EASE_LUXURY }}
               className="flex flex-wrap items-center gap-4 pt-1"
             >
               <Link
@@ -117,39 +148,6 @@ export function HomeClient() {
                 Explore Privé Line
               </Link>
             </motion.div>
-
-            {/* Quick Format Pills */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.34 }}
-              className="pt-4 grid grid-cols-2 gap-3 max-w-md"
-            >
-              <Link
-                href="/product/hibara-elixir?variant=attar"
-                className="p-3.5 rounded-2xl bg-white/90 border border-[#E7E2DA] hover:border-[#A16207] transition-all group"
-              >
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#A16207]">
-                  <Droplets className="w-3.5 h-3.5" />
-                  <span>Pure Attar</span>
-                </div>
-                <p className="text-xs text-[#57534E] mt-1 group-hover:text-[#141210] transition-colors">
-                  3ml &bull; 5ml &bull; 10ml Roll-On
-                </p>
-              </Link>
-              <Link
-                href="/product/hibara-elixir?variant=perfume"
-                className="p-3.5 rounded-2xl bg-white/90 border border-[#E7E2DA] hover:border-[#A16207] transition-all group"
-              >
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#141210]">
-                  <Wind className="w-3.5 h-3.5 text-[#A16207]" />
-                  <span>Extrait Perfume</span>
-                </div>
-                <p className="text-xs text-[#57534E] mt-1 group-hover:text-[#141210] transition-colors">
-                  30ml &bull; 50ml &bull; 100ml Spray
-                </p>
-              </Link>
-            </motion.div>
           </motion.div>
 
           {/* Hero Visual */}
@@ -159,7 +157,7 @@ export function HomeClient() {
             transition={{ duration: 0.9, delay: 0.1, ease: EASE_LUXURY }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative aspect-[4/4.6] sm:aspect-[16/13] lg:aspect-[4/4.5] rounded-[2rem] overflow-hidden shadow-2xl shadow-[#141210]/15 border border-[#E7E2DA] bg-[#141210]">
+            <div className="relative aspect-[4/4.5] sm:aspect-[16/13] lg:aspect-[4/4.4] rounded-[2rem] overflow-hidden shadow-2xl shadow-[#141210]/15 border border-[#E7E2DA] bg-[#141210]">
               <motion.div style={{ y: heroImageY }} className="w-full h-[112%] -mt-[6%] relative">
                 <Image
                   src="/images/hero-perfume.jpg"
@@ -170,14 +168,13 @@ export function HomeClient() {
                   className="object-cover"
                 />
               </motion.div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/65 via-transparent to-transparent" />
 
-              {/* Floating Glass Card */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.5, ease: EASE_LUXURY }}
-                className="absolute bottom-5 left-5 right-5 sm:left-6 sm:right-6 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/60 shadow-lg flex items-center justify-between gap-4"
+                transition={{ duration: 0.7, delay: 0.45, ease: EASE_LUXURY }}
+                className="absolute bottom-5 left-5 right-5 sm:left-6 sm:right-6 p-4 sm:p-5 rounded-2xl bg-white/88 backdrop-blur-xl border border-white/60 shadow-lg flex items-center justify-between gap-4"
               >
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-[#A16207] font-semibold">
@@ -187,7 +184,7 @@ export function HomeClient() {
                     HIBARA Elixir
                   </p>
                   <p className="text-xs text-[#57534E]">
-                    Available in Attar &amp; Extrait Spray
+                    Attar (3–10ml) &amp; Perfume (30–100ml)
                   </p>
                 </div>
                 <Link
@@ -202,36 +199,44 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 2. MARQUEE CREDENTIAL STRIP */}
-      <div className="bg-[#141210] text-[#F4EFE6] py-3.5 border-y border-white/10 overflow-hidden">
-        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
-          {[...CREDENTIALS, ...CREDENTIALS].map((item, idx) => (
-            <div key={idx} className="flex items-center gap-10">
-              <span className="text-xs uppercase tracking-[0.22em] font-medium text-[#F4EFE6]/90">
-                {item}
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27]" />
-            </div>
-          ))}
+      {/* 2. 8-ITEM TRUST & CREDENTIAL STRIP */}
+      <section aria-label="Brand credentials" className="bg-[#F4EFE6]/75 border-y border-[#E7E2DA] py-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            {CREDENTIALS.map((cred, i) => (
+              <motion.div
+                key={cred}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.04 }}
+                className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/80 border border-[#E7E2DA]/80 text-center"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#A16207] shrink-0" />
+                <span className="text-[11px] font-semibold tracking-wide text-[#141210] whitespace-nowrap">
+                  {cred}
+                </span>
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* 3. THE PRIVÉ LINE — ANIMATED VARIABLE SHOWCASE */}
-      <section id="prive-line" className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3. THE PRIVÉ LINE (ALL 5 SIGNATURE CREATIONS) */}
+      <section id="prive-line" className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3">
             <p className="text-xs uppercase tracking-[0.22em] text-[#A16207] font-semibold">
-              The Privé Collection
+              The Privé Line
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight text-[#141210]">
               Signature Extraits &amp; Attars
             </h2>
             <p className="text-sm sm:text-base text-[#57534E] max-w-xl">
-              Toggle between pure alcohol-free Attar oils and 35% Extrait sprays to preview each creation in your preferred format.
+              All five Privé creations—switch between pure alcohol-free Attar oils and 35% Extrait sprays to preview each bottle and price.
             </p>
           </div>
 
-          {/* Interactive Format Toggle */}
           <div
             role="group"
             aria-label="Preview product format"
@@ -264,7 +269,7 @@ export function HomeClient() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {PRODUCTS.map((product, index) => {
             const activeVariant = product.variants[previewFormat];
             const starterSize = activeVariant.sizes[0];
@@ -273,19 +278,19 @@ export function HomeClient() {
             return (
               <motion.article
                 key={product.slug}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.6,
-                  delay: index * 0.1,
+                  duration: 0.55,
+                  delay: (index % 3) * 0.08,
                   ease: EASE_LUXURY,
                 }}
                 className="group bg-white rounded-3xl border border-[#E7E2DA] overflow-hidden flex flex-col hover:shadow-xl hover:shadow-[#141210]/8 transition-shadow duration-500"
               >
                 <Link
                   href={`/product/${product.slug}?variant=${previewFormat}`}
-                  className="relative aspect-[4/4.5] overflow-hidden bg-[#F4EFE6] block"
+                  className="relative aspect-[4/4.3] overflow-hidden bg-[#F4EFE6] block"
                 >
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -479,16 +484,19 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 5. 6-IN-1 DISCOVERY SETS */}
+      {/* 5. 6-IN-1 DISCOVERY SETS (FOR HIM & FOR HER) */}
       <section id="discovery-sets" className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.22em] text-[#A16207] font-semibold">
-              Curated Wardrobes
+              For Him &amp; For Her
             </p>
-            <h2 className="font-editorial text-4xl font-medium text-[#141210]">
-              6-in-1 Discovery Sets
+            <h2 className="font-editorial text-4xl sm:text-5xl font-medium text-[#141210]">
+              6-in-1 Fragrance Sets
             </h2>
+            <p className="text-sm text-[#57534E]">
+              Curated six-scent wardrobes for Gym, Office, Date Night &amp; CEO signatures — ₹599 each.
+            </p>
           </div>
 
           <div className="inline-flex p-1 rounded-full bg-[#F4EFE6] border border-[#E7E2DA] self-start">
@@ -499,7 +507,7 @@ export function HomeClient() {
                   key={tab}
                   type="button"
                   onClick={() => setSetFilter(tab)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-colors cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-xs uppercase tracking-[0.15em] font-semibold transition-colors cursor-pointer ${
                     active ? "text-white" : "text-[#57534E] hover:text-[#141210]"
                   }`}
                 >
@@ -527,7 +535,7 @@ export function HomeClient() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3 }}
-                className="bg-white rounded-3xl border border-[#E7E2DA] overflow-hidden flex flex-col justify-between group"
+                className="bg-white rounded-3xl border border-[#E7E2DA] overflow-hidden flex flex-col justify-between group hover:shadow-lg transition-shadow"
               >
                 <div>
                   <div className="relative aspect-[4/3] bg-[#F4EFE6] overflow-hidden">
@@ -566,7 +574,7 @@ export function HomeClient() {
                     onClick={() =>
                       addItem({
                         slug: set.id,
-                        name: set.title,
+                        name: `${set.title} (${set.audience})`,
                         variantId: "perfume",
                         variantName: "6-in-1 Set",
                         size: "6 × 10ml",
@@ -585,9 +593,246 @@ export function HomeClient() {
         </motion.div>
       </section>
 
-      {/* 6. HERITAGE & REVIEWS */}
-      <section id="heritage" className="py-20 sm:py-28 bg-[#141210] text-[#F4EFE6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      {/* 6. PREMIUM INCENSE STICKS */}
+      <section className="py-20 bg-[#F4EFE6]/65 border-t border-[#E7E2DA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="space-y-2">
+              <p className="text-xs uppercase tracking-[0.22em] text-[#A16207] font-semibold inline-flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5" />
+                <span>Sacred Home Aromas</span>
+              </p>
+              <h2 className="font-editorial text-4xl font-medium text-[#141210]">
+                Premium Incense Sticks
+              </h2>
+            </div>
+            <p className="text-sm text-[#57534E] max-w-md">
+              Hand-rolled botanical agarbatti steeped in pure essential oils—zero charcoal harshness.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {INCENSE_PRODUCTS.map((inc, i) => (
+              <motion.div
+                key={inc.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                className="bg-white rounded-3xl border border-[#E7E2DA] overflow-hidden flex flex-col justify-between group hover:shadow-lg transition-shadow"
+              >
+                <div>
+                  <div className="relative aspect-[4/3] bg-[#F4EFE6] overflow-hidden">
+                    <Image
+                      src={inc.image}
+                      alt={inc.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-[#141210]/80 backdrop-blur text-[10px] uppercase tracking-wider font-medium text-white">
+                      {inc.burnTime}
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-1.5">
+                    <p className="text-[11px] uppercase tracking-wider text-[#A16207] font-semibold">
+                      {inc.subtitle}
+                    </p>
+                    <h3 className="font-editorial text-2xl font-semibold text-[#141210]">
+                      {inc.name}
+                    </h3>
+                    <p className="text-xs text-[#57534E] leading-relaxed">
+                      {inc.notes}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-5 pb-5 pt-3 border-t border-[#E7E2DA] flex items-center justify-between">
+                  <span className="text-base font-semibold text-[#141210]">
+                    ₹{inc.price}.00
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addItem({
+                        slug: inc.id,
+                        name: inc.name,
+                        variantId: "attar",
+                        variantName: "Incense Pack",
+                        size: "Luxury Box",
+                        price: inc.price,
+                        image: inc.image,
+                      })
+                    }
+                    className="px-4 py-2 rounded-full bg-[#141210] hover:bg-[#A16207] text-white text-[11px] uppercase tracking-wider font-semibold transition-colors cursor-pointer"
+                  >
+                    Add to Bag
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BLACK MARQUEE HIGHLIGHT BAR */}
+      <div className="bg-[#141210] text-[#F4EFE6] py-3.5 border-y border-white/10 overflow-hidden">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+          {[...MARQUEE_HIGHLIGHTS, ...MARQUEE_HIGHLIGHTS].map((item, idx) => (
+            <div key={idx} className="flex items-center gap-10">
+              <span className="text-xs uppercase tracking-[0.22em] font-medium text-[#F4EFE6]/90">
+                {item}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27]" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 8. ATTAR FRAGRANCES & PERFUME FRAGRANCES GRIDS */}
+      <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Attar Fragrances */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#A16207] font-semibold">
+                100% Alcohol-Free Oils
+              </p>
+              <h2 className="font-editorial text-4xl font-medium text-[#141210] mt-1">
+                Attar Fragrances
+              </h2>
+            </div>
+            <Link
+              href="/product/hibara-elixir?variant=attar"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#141210] hover:text-[#A16207] transition-colors"
+            >
+              <span>Configure Sizes (3ml · 5ml · 10ml)</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ATTAR_GRID_ITEMS.map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                className="group bg-white rounded-3xl border border-[#E7E2DA] overflow-hidden flex flex-col justify-between hover:shadow-lg transition-shadow"
+              >
+                <Link href={`/product/${item.slug}?variant=attar`} className="block">
+                  <div className="relative aspect-square bg-[#F4EFE6] overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[10px] uppercase tracking-wider font-semibold text-[#A16207]">
+                      Pure Attar
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-1.5">
+                    <h3 className="font-editorial text-xl font-semibold text-[#141210] group-hover:text-[#A16207] transition-colors">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-[#57534E]">{item.inspiredBy}</p>
+                    <p className="text-[11px] font-medium text-[#A16207] pt-1">
+                      {item.notes}
+                    </p>
+                  </div>
+                </Link>
+                <div className="px-5 pb-5 pt-3 border-t border-[#E7E2DA] flex items-center justify-between">
+                  <span className="text-sm font-semibold text-[#141210]">
+                    From ₹{item.priceFrom}
+                  </span>
+                  <Link
+                    href={`/product/${item.slug}?variant=attar`}
+                    className="px-3.5 py-2 rounded-full bg-[#F4EFE6] hover:bg-[#141210] hover:text-white text-[#141210] text-[11px] uppercase tracking-wider font-semibold transition-colors"
+                  >
+                    Select Size
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Perfume Fragrances */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#A16207] font-semibold">
+                35% Extrait Spray Collection
+              </p>
+              <h2 className="font-editorial text-4xl font-medium text-[#141210] mt-1">
+                Perfume Fragrances
+              </h2>
+            </div>
+            <Link
+              href="/product/hibara-elixir?variant=perfume"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#141210] hover:text-[#A16207] transition-colors"
+            >
+              <span>Configure Sizes (30ml · 50ml · 100ml)</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PERFUME_GRID_ITEMS.map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                className="group bg-white rounded-3xl border border-[#E7E2DA] overflow-hidden flex flex-col justify-between hover:shadow-lg transition-shadow"
+              >
+                <Link href={`/product/${item.slug}?variant=perfume`} className="block">
+                  <div className="relative aspect-square bg-[#F4EFE6] overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#141210]/85 text-[10px] uppercase tracking-wider font-semibold text-white">
+                      35% Extrait
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-1.5">
+                    <h3 className="font-editorial text-xl font-semibold text-[#141210] group-hover:text-[#A16207] transition-colors">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-[#57534E]">{item.inspiredBy}</p>
+                    <p className="text-[11px] font-medium text-[#A16207] pt-1">
+                      {item.notes}
+                    </p>
+                  </div>
+                </Link>
+                <div className="px-5 pb-5 pt-3 border-t border-[#E7E2DA] flex items-center justify-between">
+                  <span className="text-sm font-semibold text-[#141210]">
+                    From ₹{item.priceFrom}
+                  </span>
+                  <Link
+                    href={`/product/${item.slug}?variant=perfume`}
+                    className="px-3.5 py-2 rounded-full bg-[#141210] hover:bg-[#A16207] text-white text-[11px] uppercase tracking-wider font-semibold transition-colors"
+                  >
+                    Select Size
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. ABOUT / HERITAGE, VIDEO STORIES & REVIEWS */}
+      <section id="heritage" className="py-20 sm:py-24 bg-[#141210] text-[#F4EFE6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+          {/* Heritage Quote */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-14 border-b border-white/10">
             <div className="lg:col-span-7 space-y-5">
               <p className="text-xs uppercase tracking-[0.24em] text-[#C59B27] font-semibold">
@@ -597,7 +842,7 @@ export function HomeClient() {
                 “Perfume is like a new dress, it makes you quite simply marvellous.”
               </blockquote>
               <p className="text-sm sm:text-base text-white/70 max-w-2xl leading-relaxed">
-                Serving fine fragrances at honest prices for over 40 years. An ISO-certified house honoured with 10+ national awards and trusted by over 10 Lac patrons across India.
+                Serving best quality fragrances at honest prices for over 40 years. An ISO-certified house honoured with 10+ prestigious awards and trusted by over 10 Lac patrons from Delhi Gate to the world.
               </p>
             </div>
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
@@ -605,7 +850,7 @@ export function HomeClient() {
                 { icon: Award, value: "40+ Yrs", label: "Perfumery Heritage" },
                 { icon: ShieldCheck, value: "ISO 9001", label: "Certified Purity" },
                 { icon: HeartHandshake, value: "10 Lac+", label: "Happy Patrons" },
-                { icon: Truck, value: "Pan-India", label: "Express Dispatch" },
+                { icon: Leaf, value: "100%", label: "Vegan & Cruelty Free" },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -621,27 +866,78 @@ export function HomeClient() {
             </div>
           </div>
 
-          {/* Patron Reviews */}
+          {/* 10. VIDEO SOCIAL PROOF STRIP */}
           <div className="space-y-8">
-            <div className="flex items-end justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-[#C59B27] font-semibold">
-                  Patron Stories
-                </p>
-                <h2 className="font-editorial text-3xl sm:text-4xl font-medium text-white mt-1">
-                  Let Our Customers Speak For Us
-                </h2>
-              </div>
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#C59B27] font-semibold">
+                Patrons Around The World
+              </p>
+              <h2 className="font-editorial text-3xl sm:text-4xl font-medium text-white mt-1">
+                Boutique Visits &amp; Fragrance Stories
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {VIDEO_STORIES.map((story, idx) => (
+                <motion.button
+                  key={story.id}
+                  type="button"
+                  onClick={() => setActiveStory(story)}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  whileHover={{ y: -4 }}
+                  className="group relative aspect-[9/14] rounded-2xl overflow-hidden border border-white/15 bg-black text-left cursor-pointer"
+                >
+                  <Image
+                    src={story.image}
+                    alt={story.title}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 16vw"
+                    className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-95"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/60 text-[10px] text-white/90 font-mono">
+                    {story.duration}
+                  </div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white group-hover:bg-[#C59B27] group-hover:text-[#141210] transition-colors">
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <p className="text-[10px] uppercase tracking-wider text-[#C59B27] font-semibold">
+                      {story.origin}
+                    </p>
+                    <p className="font-editorial text-lg font-medium text-white leading-tight mt-0.5">
+                      {story.title}
+                    </p>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          </div>
+
+          {/* 11. CUSTOMER REVIEWS */}
+          <div className="space-y-8">
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#C59B27] font-semibold">
+                Verified Reviews
+              </p>
+              <h2 className="font-editorial text-3xl sm:text-4xl font-medium text-white mt-1">
+                Let Our Customers Speak For Us
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {REVIEWS.map((review, i) => (
                 <motion.div
                   key={review.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  transition={{ duration: 0.45, delay: (i % 4) * 0.06 }}
                   className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
@@ -671,6 +967,82 @@ export function HomeClient() {
           </div>
         </div>
       </section>
+
+      {/* 12. BOTTOM SERVICE BADGES */}
+      <section aria-label="Service promises" className="bg-[#FAFAF9] border-t border-[#E7E2DA] py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { icon: Truck, title: "Fast Shipping", desc: "Express Pan-India dispatch" },
+            { icon: CreditCard, title: "Quick Payment", desc: "UPI, Cards, RuPay & Wallets" },
+            { icon: Gift, title: "Free Sample", desc: "Complimentary vial on orders" },
+            { icon: Headphones, title: "Quick Support", desc: "Dedicated fragrance concierge" },
+          ].map((service) => (
+            <div
+              key={service.title}
+              className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E7E2DA]"
+            >
+              <div className="w-11 h-11 rounded-full bg-[#F4EFE6] flex items-center justify-center text-[#A16207] shrink-0">
+                <service.icon className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-[#141210]">
+                  {service.title}
+                </h3>
+                <p className="text-xs text-[#57534E]">{service.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Video Story Preview Modal */}
+      <AnimatePresence>
+        {activeStory && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveStory(null)}
+            className="fixed inset-0 z-50 bg-[#141210]/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-sm rounded-3xl overflow-hidden bg-[#141210] border border-white/15 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveStory(null)}
+                aria-label="Close story preview"
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="relative aspect-[9/13]">
+                <Image
+                  src={activeStory.image}
+                  alt={activeStory.title}
+                  fill
+                  sizes="400px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 space-y-2">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#C59B27] font-semibold">
+                    {activeStory.origin} &bull; {activeStory.duration}
+                  </span>
+                  <h3 className="font-editorial text-3xl text-white">
+                    {activeStory.title}
+                  </h3>
+                  <p className="text-sm text-white/80">{activeStory.caption}</p>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
